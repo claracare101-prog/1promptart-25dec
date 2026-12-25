@@ -3,10 +3,10 @@
 import { readFileSync } from "node:fs";
 
 const data = JSON.parse(readFileSync(new URL("./POST.json", import.meta.url), "utf8"));
-if (!/^https:\/\/x\.com\/claracaredaily\/status\/\d+$/.test(data.post)) {
-  throw new Error(`bad post URL: ${data.post}`);
+if (!/^https:\/\/x\.com\/claracaredaily\/status\/\d+$/.test(data.url)) {
+  throw new Error(`bad post URL: ${data.url}`);
 }
 if (data.play_code !== "makefun-bridge-basket-kite") {
   throw new Error("play code mismatch");
 }
-console.log(`${data.post} ${data.play_code}`);
+console.log(`${data.url} ${data.play_code}`);
