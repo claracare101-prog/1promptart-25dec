@@ -6,4 +6,7 @@ const data = JSON.parse(readFileSync(new URL("./POST.json", import.meta.url), "u
 if (!/^https:\/\/x\.com\/claracaredaily\/status\/\d+$/.test(data.post)) {
   throw new Error(`bad post URL: ${data.post}`);
 }
-console.log(data.post);
+if (data.play_code !== "makefun-bridge-basket-kite") {
+  throw new Error("play code mismatch");
+}
+console.log(`${data.post} ${data.play_code}`);
