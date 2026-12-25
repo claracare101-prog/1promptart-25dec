@@ -1,5 +1,5 @@
 // 1 Prompt Art entry: one post, one painting everyone paints.
-// Reads POST.json, checks the link shape, prints it.
+// Reads POST.json (url + play_code), checks both, prints them.
 import { readFileSync } from "node:fs";
 
 const data = JSON.parse(readFileSync(new URL("./POST.json", import.meta.url), "utf8"));
